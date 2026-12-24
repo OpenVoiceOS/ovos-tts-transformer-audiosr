@@ -63,13 +63,9 @@ It returns `reply.wav` when that file is already at 48 kHz or more, or when the 
 
 | Page | What you get there |
 |---|---|
-| [Engines](docs/engines.md) | The engines, what each model receives, the licences and the model cache |
+| [Engines](docs/engines.md) | The engines, the part of the input that each model gets, the licences and the model cache |
 | [How it works](docs/how-it-works.md) | The output file, the log messages and the order of transformers |
 | [TTS transformers, OVOS technical manual](https://openvoiceos.github.io/beta-technical-manual/tts-transformers/) | TTS transformers in OpenVoiceOS |
-
-## Related
-
-[`ovos-tts-transformer-sox-plugin`](https://github.com/OpenVoiceOS/ovos-tts-transformer-sox-plugin) applies SoX audio effects to TTS output.
 
 ## Credits
 

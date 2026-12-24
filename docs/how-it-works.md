@@ -74,12 +74,13 @@ The order depends on the version of `ovos-audio`:
 
 From 2.1.1a2, an `order` list in the `tts_transformers` section replaces the priority order.
 A plugin that is not in the list does not run.
+Replace `your-other-tts-transformer` with the name of the other plugin.
 
 ```json
 {
   "tts_transformers": {
-    "order": ["ovos-tts-transformer-sox-plugin", "ovos-tts-transformer-audiosr"],
-    "ovos-tts-transformer-sox-plugin": {},
+    "order": ["your-other-tts-transformer", "ovos-tts-transformer-audiosr"],
+    "your-other-tts-transformer": {},
     "ovos-tts-transformer-audiosr": {}
   }
 }

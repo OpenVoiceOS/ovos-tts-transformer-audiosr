@@ -1,7 +1,7 @@
 # Engines
 
 <!-- agent-hint
-covers: The engine config key, the input of each model, the licences and the model cache.
+covers: The engine config key, the part of the input that each model gets, the licences and the model cache.
 source: ovos_tts_transformer_audiosr/__init__.py, audiosronnx/engines/ in TigreGotico/audiosronnx
 generated: no
 verify: python3 docs/check_examples.py
@@ -24,12 +24,12 @@ Each engine is a model in `audiosronnx` that gives 48 kHz audio.
 The source of the plugin names these four engines.
 `novasr` is the default.
 
-| `engine` | Audio that the model receives | Model repository | Model licence |
+| `engine` | Part of the input that reaches the model | Model repository | Model licence |
 |---|---|---|---|
-| `novasr` | The input at 16 kHz. Content above 8 kHz does not reach the model. | [novasr](https://huggingface.co/OpenVoiceOS-Model-Exports/novasr) | Apache-2.0 |
-| `lavasr` | The input at 16 kHz. Content above 8 kHz does not reach the model. | [lavasr](https://huggingface.co/OpenVoiceOS-Model-Exports/lavasr) | Apache-2.0 |
-| `hifiganbwe` | The input, resampled to 48 kHz. | [hifiganbwe](https://huggingface.co/OpenVoiceOS-Model-Exports/hifiganbwe) | MIT |
-| `apbwe` | The input at 12 kHz. Content above 6 kHz does not reach the model. | [apbwe](https://huggingface.co/OpenVoiceOS-Model-Exports/apbwe) | MIT |
+| `novasr` | Up to 8 kHz. The engine first resamples the input to 16 kHz. | [novasr](https://huggingface.co/OpenVoiceOS-Model-Exports/novasr) | Apache-2.0 |
+| `lavasr` | Up to 8 kHz. The engine first resamples the input to 16 kHz. | [lavasr](https://huggingface.co/OpenVoiceOS-Model-Exports/lavasr) | Apache-2.0 |
+| `hifiganbwe` | The full band. The engine resamples the input to 48 kHz. | [hifiganbwe](https://huggingface.co/OpenVoiceOS-Model-Exports/hifiganbwe) | MIT |
+| `apbwe` | Up to 6 kHz. The engine first resamples the input to 12 kHz. | [apbwe](https://huggingface.co/OpenVoiceOS-Model-Exports/apbwe) | MIT |
 
 If your voice has content above the limit in the table, the model generates the content of that band again.
 

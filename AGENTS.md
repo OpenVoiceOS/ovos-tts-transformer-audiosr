@@ -13,7 +13,7 @@ It upscales the audio file of a TTS plugin to 48 kHz with `audiosronnx`.
 | `test/test_transformer.py` | Unit tests with a mock engine |
 | `test/test_e2e.py` | One upscale with the real `novasr` model |
 | `docs/` | User pages and `check_examples.py` |
-| `.github/workflows/` | Calls to the shared workflows of `OpenVoiceOS/gh-automations` |
+| `.github/workflows/` | Calls to the shared workflows of `OpenVoiceOS/gh-automations`, and `conventional-label.yml`, which runs `bcoe/conventional-release-labels` |
 
 ## Setup and tests
 
@@ -53,6 +53,7 @@ python3 docs/check_examples.py
 ## Release
 
 Do not edit `version.py`.
-`release_workflow.yml` publishes an alpha when a pull request merges into `dev`.
+`release_workflow.yml` changes the version and makes a GitHub prerelease when a pull request merges into `dev`.
+It also tries to publish to PyPI, but the package is not on PyPI.
 `publish_stable.yml` runs on a push to `master`.
 `conventional-label.yml` labels each pull request from its title, so use conventional titles.
