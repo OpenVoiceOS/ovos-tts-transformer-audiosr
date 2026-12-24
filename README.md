@@ -1,82 +1,82 @@
 # OVOS AudioSR TTS Transformer
 
-Engine-agnostic audio super-resolution for OpenVoiceOS speech synthesis. It
-upscales the audio produced by **any** TTS plugin to 48 kHz just before playback,
-recovering high-frequency detail that low-sample-rate voices discard. The result
-is brighter, less muffled speech without retraining or replacing your existing
-voice.
+<!-- agent-hint
+covers: What the plugin does, how to install and configure it, and one Python example.
+source: ovos_tts_transformer_audiosr/__init__.py, pyproject.toml
+generated: no
+verify: python3 docs/check_examples.py
+see: docs/index.md
+-->
 
-This is a [TTS transformer](https://openvoiceos.github.io/ovos-technical-manual/tts_transformers/)
-plugin (`opm.transformer.tts`). It runs after the TTS stage and before playback.
-It operates on the generated waveform, not on text, so it works with any TTS engine.
+This [OpenVoiceOS](https://github.com/OpenVoiceOS) TTS transformer plugin upscales synthesized speech to 48 kHz before playback.
+The [`audiosronnx`](https://github.com/TigreGotico/audiosronnx) library does the upscale with ONNX models.
+The plugin works on the audio file, not on the text, so it does not depend on the TTS plugin.
 
-It wraps [`audiosronnx`](https://github.com/TigreGotico/audiosronnx), a pure-ONNX
-super-resolution library (no Torch at runtime).
+## Install
 
-## How it works
-
-- The generated `.wav` is read and, unless it is already 48 kHz, passed to the
-  configured `audiosronnx` engine.
-- The engine reconstructs a 48 kHz waveform from the low-resolution input.
-- The upscaled audio is written alongside the original (`<name>_sr.wav`) and
-  handed back for playback. Its 48 kHz rate travels in the wav header.
-- If audio is already 48 kHz, the transform is skipped and the file is returned
-  untouched.
-- If `audiosronnx` (or its weights) is unavailable, or an upscale fails, the
-  original audio is returned unchanged. Synthesis never breaks.
-
-Model weights are fetched from the Hugging Face Hub on first use and cached
-locally. No manual download step is required.
-
-## Installation
+The package is not on PyPI.
+Install it from a clone of the repository, in the environment that runs `ovos-audio`.
+You need `git`, because the `audiosronnx` dependency comes from the `dev` branch of its GitHub repository.
 
 ```bash
-pip install ovos-tts-transformer-audiosr
+git clone https://github.com/OpenVoiceOS/ovos-tts-transformer-audiosr
+uv pip install ./ovos-tts-transformer-audiosr
 ```
+
+Add the configuration block below, then restart `ovos-audio`.
+The first upscale downloads the model if it is not in the cache.
+That reply needs internet access and starts late.
 
 ## Configuration
 
-Enable the transformer in `mycroft.conf` under the `tts_transformers` section,
-keyed by the plugin name:
+Add the plugin name to the `tts_transformers` section of `mycroft.conf`:
 
 ```json
-"tts_transformers": {
-  "ovos-tts-transformer-audiosr": {"engine": "novasr"}
+{
+  "tts_transformers": {
+    "ovos-tts-transformer-audiosr": {}
+  }
 }
 ```
 
-Multiple TTS transformers can be chained. Execution order follows each plugin's
-`priority` (this plugin defaults to `50`).
+| Key | Default | Effect |
+|---|---|---|
+| `engine` | `"novasr"` | The super-resolution engine of `audiosronnx`. See [Engines](docs/engines.md). |
+| `active` | `true` | `false` stops `ovos-audio` from loading the plugin. |
 
-### Engines
+## Example
 
-Select the super-resolution engine with the `engine` config key:
+`reply.wav` is a file that you supply, with a sample rate below 48 kHz.
 
-| engine        | notes                                                                 |
-|---------------|-----------------------------------------------------------------------|
-| `novasr`      | **Default.** Natural on TTS output and lightweight.                    |
-| `lavasr`      | Higher-detail bandwidth extension. Can add audible high-frequency noise on already-wideband voices. |
-| `hifiganbwe`  | HiFi-GAN bandwidth extension.                                         |
-| `apbwe`       | Amplitude-and-phase bandwidth extension.                             |
+```python
+from ovos_tts_transformer_audiosr import AudioSRTTSTransformer
 
-`novasr` is the default because it stays natural on synthesized speech, which is
-often already fairly wideband. `lavasr` recovers more detail but can introduce
-high-frequency noise on such input. All engines output 48 kHz. Model download
-sizes are modest, from a few to a few tens of MB. See the
-[`audiosronnx`](https://github.com/TigreGotico/audiosronnx) project for the
-per-engine model details.
+transformer = AudioSRTTSTransformer(config={"engine": "novasr"})
+path, context = transformer.transform("reply.wav")
+print(path)  # reply_sr.wav
+```
 
-## Requirements
+`transform` returns the path of the upscaled file.
+It returns `reply.wav` when that file is already at 48 kHz or more, or when the upscale fails.
 
-- [`audiosronnx`](https://github.com/TigreGotico/audiosronnx) (pure `onnxruntime`)
-- `ovos-plugin-manager`
+## Documentation
+
+| Page | What you get there |
+|---|---|
+| [Engines](docs/engines.md) | The engines, what each model receives, the licences and the model cache |
+| [How it works](docs/how-it-works.md) | The output file, the log messages and the order of transformers |
+| [TTS transformers, OVOS technical manual](https://openvoiceos.github.io/beta-technical-manual/tts-transformers/) | TTS transformers in OpenVoiceOS |
 
 ## Related
 
-- [`ovos-tts-transformer-sox-plugin`](https://github.com/OpenVoiceOS/ovos-tts-transformer-sox-plugin):
-  general-purpose audio effects (pitch, reverb, EQ, and more) for TTS output.
+[`ovos-tts-transformer-sox-plugin`](https://github.com/OpenVoiceOS/ovos-tts-transformer-sox-plugin) applies SoX audio effects to TTS output.
 
 ## Credits
 
-Developed by [TigreGótico](https://tigregotico.pt) for
-[OpenVoiceOS](https://openvoiceos.org).
+[TigreGótico](https://tigregotico.pt) develops this plugin for [OpenVoiceOS](https://openvoiceos.org).
+
+## License
+
+[Apache-2.0](LICENSE).
+Each model has its own licence.
+See [Engines](docs/engines.md).
