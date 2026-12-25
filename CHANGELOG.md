@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.3a1](https://github.com/OpenVoiceOS/ovos-tts-transformer-audiosr/tree/0.0.3a1) (2026-12-25)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-transformer-audiosr/compare/0.0.2a2...0.0.3a1)
+
+**Merged pull requests:**
+
+- fix: require Python 3.11, as audiosronnx does [\#5](https://github.com/OpenVoiceOS/ovos-tts-transformer-audiosr/pull/5) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.2a2](https://github.com/OpenVoiceOS/ovos-tts-transformer-audiosr/tree/0.0.2a2) (2026-08-01)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-transformer-audiosr/compare/0.0.2a1...0.0.2a2)
