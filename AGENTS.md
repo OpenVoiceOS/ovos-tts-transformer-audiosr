@@ -54,6 +54,10 @@ python3 docs/check_examples.py
 
 Do not edit `version.py`.
 `release_workflow.yml` changes the version and makes a GitHub prerelease when a pull request merges into `dev`.
-It also tries to publish to PyPI, but the package is not on PyPI.
+A pull request with the label `ignore-for-release` makes no version bump and no prerelease.
+A pull request that changes only documentation makes none either.
+A script in `docs/`, such as `check_examples.py`, does not count as documentation.
+
+The workflow also tries to publish to PyPI, but the package is not on PyPI.
 `publish_stable.yml` runs on a push to `master`.
 `conventional-label.yml` labels each pull request from its title, so use conventional titles.
