@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.3a2](https://github.com/OpenVoiceOS/ovos-tts-transformer-audiosr/tree/0.0.3a2) (2026-12-25)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-transformer-audiosr/compare/0.0.3a1...0.0.3a2)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#4](https://github.com/OpenVoiceOS/ovos-tts-transformer-audiosr/pull/4) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.3a1](https://github.com/OpenVoiceOS/ovos-tts-transformer-audiosr/tree/0.0.3a1) (2026-12-25)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-transformer-audiosr/compare/0.0.2a2...0.0.3a1)
