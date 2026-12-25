@@ -77,8 +77,10 @@ A plugin that is not in the list does not run.
 The `order` list needs a prerelease of `ovos-audio`, because the stable release 1.2.0 does not read it:
 
 ```bash
-uv pip install --prerelease=allow "ovos-audio>=2.1.1a2"
+uv pip install --prerelease=allow "ovos-audio>=2.1.1a2" "ovos-plugin-manager<3.0.0"
 ```
+
+This plugin requires `ovos-plugin-manager` below 3.0.0, so the command sets that limit.
 
 Replace `your-other-tts-transformer` with the name of the other plugin.
 

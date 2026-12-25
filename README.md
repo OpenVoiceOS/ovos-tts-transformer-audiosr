@@ -23,6 +23,15 @@ git clone https://github.com/OpenVoiceOS/ovos-tts-transformer-audiosr
 uv pip install ./ovos-tts-transformer-audiosr
 ```
 
+The plugin requires `ovos-plugin-manager` below 3.0.0.
+If the environment has version 3.x, the install replaces it with a 2.x version.
+If `ovos-audio` is a prerelease, add `--prerelease=allow`.
+From 2.0.0a1, `ovos-audio` does not accept the stable `ovos-plugin-manager` 2.2.0.
+
+```bash
+uv pip install --prerelease=allow ./ovos-tts-transformer-audiosr
+```
+
 Add the configuration block below, then restart `ovos-audio`.
 The first upscale downloads the model if it is not in the cache.
 That reply needs internet access and starts late.
